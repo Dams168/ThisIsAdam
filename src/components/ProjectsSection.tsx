@@ -132,7 +132,7 @@ const ProjectsSection = () => {
                 <Button
                   variant='ghost'
                   size='sm'
-                  className='h-8 px-2.5 text-xs dark:rounded-md dark:border dark:border-border dark:bg-card/70 dark:hover:bg-primary/10'
+                  className='robin-border h-8 px-2.5 text-xs border-border shadow-neo hover:shadow-none dark:shadow-none bg-secondary text-secondary-foreground hover:bg-accent hover:text-accent-foreground dark:text-foreground dark:rounded-md dark:border dark:border-border dark:bg-card/70 dark:hover:bg-primary/10'
                   asChild
                 >
                   <a href={project.codeUrl} target='_blank' rel='noopener noreferrer'>

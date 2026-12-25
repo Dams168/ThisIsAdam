@@ -52,7 +52,7 @@ const CertificationSection = () => {
             transition={{ duration: 0.4, delay: i * 0.08 }}
             className='flex gap-4'
           >
-            <div className='flex-shrink-0 w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mt-0.5'>
+            <div className='flex-shrink-0 w-10 h-10 rounded-lg border-2 border-border bg-muted shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] dark:border-0 dark:bg-primary/10 dark:shadow-none flex items-center justify-center mt-0.5'>
               <Award className='w-5 h-5 text-primary' />
             </div>
             <div className='flex-1'>

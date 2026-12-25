@@ -5,51 +5,60 @@
 @tailwind utilities;
 
 @layer base {
+  /* Neo Brutalism — Robin (Damian Wayne) palette
+     #9c0000 red  | #7e0d0d maroon | #0f8f04 green | #1e451b dark green | #e5d04e gold */
   :root {
-    --background: 60 100% 50%;
+    --robin-red: 0 100% 31%;
+    --robin-maroon: 0 81% 27%;
+    --robin-green: 115 95% 29%;
+    --robin-dark-green: 116 44% 19%;
+    --robin-gold: 52 74% 60%;
+
+    --background: var(--robin-gold);
     --foreground: 0 0% 0%;
 
-    --card: 0 0% 100%;
+    --card: 52 70% 96%;
     --card-foreground: 0 0% 0%;
 
-    --popover: 0 0% 100%;
+    --popover: 52 70% 96%;
     --popover-foreground: 0 0% 0%;
 
-    --primary: 252 100% 50%;
+    --primary: var(--robin-red);
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 302 100% 50%;
-    --secondary-foreground: 0 0% 0%;
+    --secondary: var(--robin-dark-green);
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 184 100% 73%;
-    --muted-foreground: 0 0% 35%;
+    --muted: var(--robin-gold);
+    --muted-foreground: var(--robin-dark-green);
 
-    --accent: 120 100% 59%;
+    /* black text on #0f8f04 = 5:1 (white only 4.2:1, fails AA for small text) */
+    --accent: var(--robin-green);
     --accent-foreground: 0 0% 0%;
 
-    --destructive: 14 100% 53%;
+    --destructive: var(--robin-maroon);
     --destructive-foreground: 0 0% 100%;
 
     --border: 0 0% 0%;
     --input: 0 0% 0%;
-    --ring: 0 0% 0%;
+    --ring: var(--robin-red);
 
     --radius: 0rem;
 
-    --terminal-bg: 0 0% 10%;
-    --terminal-border: 0 0% 0%;
-    --terminal-key: 302 100% 50%;
-    --terminal-string: 120 100% 59%;
+    --terminal-bg: 0 0% 7%;
+    --terminal-border: var(--robin-dark-green);
+    --terminal-key: var(--robin-gold);
+    --terminal-string: 115 80% 45%;
     --terminal-bracket: 0 0% 100%;
-    --terminal-glow: 252 100% 50%;
+    --terminal-glow: var(--robin-red);
 
     --hero-gradient: none;
 
-    --sidebar-background: 0 0% 100%;
+    --sidebar-background: 52 70% 96%;
     --sidebar-foreground: 0 0% 0%;
-    --sidebar-primary: 252 100% 50%;
+    --sidebar-primary: var(--robin-red);
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 184 100% 73%;
+    --sidebar-accent: var(--robin-green);
     --sidebar-accent-foreground: 0 0% 0%;
     --sidebar-border: 0 0% 0%;
     --sidebar-ring: 0 0% 0%;
@@ -109,9 +118,16 @@
   body {
     @apply bg-background text-foreground font-sans;
     font-family: 'Public Sans', sans-serif;
-    background-image: radial-gradient(hsl(var(--foreground) / 0.15) 2px, transparent 0);
-    background-size: 40px 40px;
-    background-position: -5px -5px;
+    background-image:
+      radial-gradient(hsl(var(--robin-dark-green) / 0.3) 2px, transparent 0),
+      linear-gradient(180deg, hsl(var(--robin-gold)) 0%, hsl(52 74% 52%) 100%);
+    background-size: 40px 40px, 100% 100%;
+    background-position: -5px -5px, 0 0;
+    background-attachment: scroll, fixed;
+  }
+  html:not(.dark) ::selection {
+    background: hsl(var(--robin-red));
+    color: #fff;
   }
   h1,
   h2,
@@ -170,12 +186,29 @@
   }
   .section-card {
     @apply bg-card rounded-none border-4 border-border p-6 md:p-8 shadow-neo;
+    /* Robin tri-band (red | gold | green) hard-stop strip on top edge */
+    background-image: linear-gradient(
+      90deg,
+      hsl(var(--robin-red)) 0 33.33%,
+      hsl(var(--robin-gold)) 33.33% 66.66%,
+      hsl(var(--robin-green)) 66.66% 100%
+    );
+    background-size: 100% 8px;
+    background-repeat: no-repeat;
+  }
+
+  /* Robin tri-color border: left red | top gold | right green, bottom stays black (shadow side) */
+  html:not(.dark) .robin-border {
+    border-left-color: hsl(var(--robin-red));
+    border-top-color: hsl(var(--robin-gold));
+    border-right-color: hsl(var(--robin-green));
   }
 
   html.dark .section-card {
     @apply border p-6 md:p-8;
     border-radius: 0.75rem;
     box-shadow: none;
+    background-size: auto;
     background-image: linear-gradient(
       180deg,
       hsl(var(--card) / 1) 0%,

@@ -10,7 +10,7 @@ const HeroSection = () => {
   return (
     <section
       id='hero'
-      className='relative overflow-hidden rounded-b-xl border border-border bg-card shadow-neo dark:rounded-none dark:border-none dark:shadow-none'
+      className='relative overflow-hidden rounded-none border-[4px] border-border bg-card shadow-neo dark:rounded-none dark:border-none dark:shadow-none'
     >
       {/* Cover Banner */}
       <div className='h-48 md:h-64 lg:h-72 w-full overflow-hidden'>
@@ -35,7 +35,7 @@ const HeroSection = () => {
               transition={{ duration: 0.4 }}
               className='-mt-24 sm:-mt-28 relative z-10'
             >
-              <div className='w-32 h-32 sm:w-36 sm:h-36 rounded-none border-4 border-border overflow-hidden bg-card shadow-neo dark:!rounded-full dark:border-card dark:shadow-none'>
+              <div className='robin-border w-32 h-32 sm:w-36 sm:h-36 rounded-none border-4 border-border overflow-hidden bg-card shadow-neo dark:!rounded-full dark:border-card dark:shadow-none'>
                 <img
                   src='https://avatars.githubusercontent.com/Dams168?size=512'
                   alt='Adam Arrahman'
@@ -62,7 +62,7 @@ const HeroSection = () => {
                 <Button
                   variant='outline'
                   size='icon'
-                  className='h-8 w-8 dark:rounded-md dark:border dark:border-border dark:bg-card/70 dark:hover:bg-primary/10'
+                  className='robin-border h-8 w-8 bg-secondary text-secondary-foreground dark:text-foreground dark:rounded-md dark:border dark:border-border dark:bg-card/70 dark:hover:bg-primary/10'
                   asChild
                 >
                   <a
@@ -77,7 +77,7 @@ const HeroSection = () => {
                 <Button
                   variant='outline'
                   size='icon'
-                  className='h-8 w-8 dark:rounded-md dark:border dark:border-border dark:bg-card/70 dark:hover:bg-primary/10'
+                  className='robin-border h-8 w-8 bg-secondary text-secondary-foreground dark:text-foreground dark:rounded-md dark:border dark:border-border dark:bg-card/70 dark:hover:bg-primary/10'
                   asChild
                 >
                   <a
@@ -92,7 +92,7 @@ const HeroSection = () => {
                 <Button
                   variant='outline'
                   size='icon'
-                  className='h-8 w-8 dark:rounded-md dark:border dark:border-border dark:bg-card/70 dark:hover:bg-primary/10'
+                  className='robin-border h-8 w-8 bg-secondary text-secondary-foreground dark:text-foreground dark:rounded-md dark:border dark:border-border dark:bg-card/70 dark:hover:bg-primary/10'
                   asChild
                 >
                   <a
